@@ -60,9 +60,26 @@ The app is signed locally, not notarized. If macOS says it can't verify the deve
 
 ### Windows
 
-Copy the `windows` folder to your PC and double-click **build.bat**. It uses the C# compiler that comes with Windows (.NET Framework 4), so there's nothing else to install. After a few seconds `Luna.exe` is created and Luna appears above the taskbar. Use **Start with Windows** in her tray menu to launch her automatically. More details (in Turkish): [windows/BENIOKU.txt](windows/BENIOKU.txt).
+Copy the `windows` folder to your PC and double-click **build.bat**. It uses the C# compiler that comes with Windows (.NET Framework 4), so there's nothing else to install. After a few seconds `Luna.exe` is created and Luna appears above the taskbar. Use **Start with Windows** in her tray menu to launch her automatically. More details: [windows/README.txt](windows/README.txt) (Turkish: [BENIOKU.txt](windows/BENIOKU.txt)).
 
 > The Windows version is new. If something doesn't work, please open an issue.
+
+## Make your own pet
+
+Want your own cat, dog or bunny on the desktop? Use your own photos:
+
+1. **Describe your pet** in two or three sentences and make a folder with a small `pet.json`.
+2. **Generate the images** with an AI image tool that accepts reference photos (ChatGPT, Gemini...), using the ready-made prompts in [`prompts/README.md`](prompts/README.md). Only two are required (sitting and walking); the rest add sleeping, loafing, jumping, petting and more.
+3. **Run one command:**
+
+   ```sh
+   python3 -m pip install pillow numpy scipy
+   python3 tools/make_pet.py my-pet/
+   ```
+
+   It cuts the frames apart, removes the background, lines everything up, stops the fur from flickering, scales every pose to match and builds your pet for **both macOS and Windows**, with GIF previews to check.
+
+Generating and checking the images is the slow part; the processing takes seconds. You can also ask an AI assistant to walk you through it: see [`AGENTS.md`](AGENTS.md).
 
 ## How Luna was made
 
@@ -78,7 +95,8 @@ Copy the `windows` folder to your PC and double-click **build.bat**. It uses the
 | `characters/luna` | All of Luna's animations (`sheets/`), frame data (`runtime.json`) and behavior settings (`behavior.json`) |
 | `app` | The macOS app (Swift) |
 | `windows` | The Windows app (C#/WPF), its build script and a copy of Luna |
-| `tools` | Tools that validate the animation package |
+| `prompts` | Image prompts and a step-by-step guide for making your own pet |
+| `tools` | `make_pet.py` (images → pet) and the runtime validator |
 | `docs` | The previews in this README |
 
 ## Credits

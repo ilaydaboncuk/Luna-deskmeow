@@ -257,6 +257,7 @@ namespace LunaDeskmeow
         public double StretchAfterWake, YawnCooldown, WalkSpeed;
         public double WalkW, LoafW, SleepW, YawnW;
         public bool StartAsleep, Explore;
+        public string Name = "Luna";
 
         public static Behavior Load(string dir)
         {
@@ -275,6 +276,8 @@ namespace LunaDeskmeow
             b.YawnW = Json.Get(d, "yawnWeight", 10);
             b.StartAsleep = Json.GetBool(d, "startAsleep", false);
             b.Explore = Json.GetBool(d, "exploreWindows", false);
+            object name;
+            if (d.TryGetValue("name", out name) && name is string) b.Name = (string)name;
             return b;
         }
     }
@@ -495,7 +498,7 @@ namespace LunaDeskmeow
             ShowInTaskbar = false;
             ResizeMode = ResizeMode.NoResize;
             ShowActivated = false;
-            Title = "Luna";
+            Title = beh.Name;
             RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.NearestNeighbor);
             image.Stretch = Stretch.Fill;
             Content = image;
@@ -1013,10 +1016,10 @@ namespace LunaDeskmeow
         void SetupTray()
         {
             tray = new Forms.NotifyIcon();
-            tray.Text = "Luna";
+            tray.Text = beh.Name;
             try
             {
-                var bmp = new Drawing.Bitmap(Path.Combine(App.Folder, "luna", "icon.png"));
+                var bmp = new Drawing.Bitmap(Path.Combine(App.DataFolder, "icon.png"));
                 tray.Icon = Drawing.Icon.FromHandle(bmp.GetHicon());
             }
             catch (Exception) { tray.Icon = Drawing.SystemIcons.Application; }
@@ -1093,6 +1096,16 @@ namespace LunaDeskmeow
     static class App
     {
         public static string Folder { get { return AppDomain.CurrentDomain.BaseDirectory; } }
+
+        /// The pet's files: a "pet" folder next to the exe, or "luna" for the original package.
+        public static string DataFolder
+        {
+            get
+            {
+                string pet = Path.Combine(Folder, "pet");
+                return Directory.Exists(pet) ? pet : Path.Combine(Folder, "luna");
+            }
+        }
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
 
         public static bool StartsWithWindows()
@@ -1117,7 +1130,7 @@ namespace LunaDeskmeow
             app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
             try
             {
-                string dir = Path.Combine(Folder, "luna");
+                string dir = DataFolder;
                 var lib = Library.Load(dir);
                 var beh = Behavior.Load(dir);
                 var pet = new PetWindow(lib, beh, Settings.Load());
@@ -1126,7 +1139,7 @@ namespace LunaDeskmeow
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Luna could not start:\n\n" + ex.Message, "Luna");
+                MessageBox.Show("The pet could not start:\n\n" + ex.Message, "Desk pet");
             }
         }
     }

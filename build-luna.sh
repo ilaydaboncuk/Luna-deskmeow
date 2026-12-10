@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if [[ ! -x .venv/bin/python ]]; then
     python3 -m venv .venv
-    .venv/bin/python -m pip install -q "Pillow>=10"
+    .venv/bin/python -m pip install -q -r tools/requirements.txt
 fi
 DESKLOAF_RUNTIME_DIR="$PWD/characters/luna" \
 DESKLOAF_CHARACTER_ID="luna" \
