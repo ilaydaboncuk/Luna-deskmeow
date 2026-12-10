@@ -1,5 +1,7 @@
 # Make your own desk pet
 
+> **Not technical?** You don't need this page. Follow the short steps in the main [README](../README.md#make-your-own-pet-no-coding-needed): attach this project and your photos to an AI chat, paste the starter message, and the AI uses this page for you.
+
 Turn your own cat (or dog, bunny...) into a desktop pet like Luna. You need:
 
 - a few clear photos of your pet,
@@ -161,9 +163,8 @@ python3 tools/make_pet.py my-pet/
 
 It cuts the frames apart, removes the white background, lines the frames up, stops the fur from flickering, scales every animation to the same size, mirrors the side views for walking left, and writes:
 
+- `my-pet/build/<Name>-desk-pet.zip` — **the finished pet, ready to share.** Inside: `Windows/` (double-click `build.bat`), `Mac/` (double-click `Install on Mac.command`), `Previews/` and `START HERE.txt`.
 - `my-pet/build/previews/` — a GIF for every animation and `overview.png` with every pose side by side. **Look at these.** If a pose looks too big or small next to the others, add a `"scale"` entry to `pet.json`, e.g. `"scale": {"hunt": 0.6, "held": 1.2}` (values are relative to the sitting height; defaults: walk 1.0, jump 1.0, knead 0.95, hunt 0.68, belly-up 0.71, held 1.37, sleep-pose 0.54).
-- `my-pet/build/runtime/` — the pet for the macOS app. The tool prints the exact build command.
-- `my-pet/build/windows/` — the Windows app with your pet inside: copy the folder to a PC and double-click `build.bat`.
 
 If the tool says it can't find the right number of frames, the frames in that image touch each other: regenerate it and ask for more white space between the frames.
 

@@ -66,22 +66,44 @@ Copy the `windows` folder to your PC and double-click **build.bat**. It uses the
 
 > The Windows version is new. If something doesn't work, please open an issue.
 
-## Make your own pet
+## Make your own pet (no coding needed)
 
-Want your own cat, dog or bunny on the desktop? Use your own photos:
+Turn your own cat, dog or bunny into a desk pet like Luna, just by chatting with an AI. You don't need to know anything about code.
 
-1. **Describe your pet** in two or three sentences and make a folder with a small `pet.json`.
-2. **Generate the images** with an AI image tool that accepts reference photos (ChatGPT, Gemini...), using the ready-made prompts in [`prompts/README.md`](prompts/README.md). Only two are required (sitting and walking); the rest add sleeping, loafing, jumping, petting and more.
-3. **Run one command:**
+**You need:**
+- 3–6 clear photos of your pet alone (whole body, face, from the side if you can),
+- an AI chat that can **make pictures** and **run code**, for example **ChatGPT** (a plan with image generation). Claude can run the code but cannot draw pictures; you can draw in ChatGPT or Gemini and finish in Claude.
+- about an hour or two, mostly looking at pictures and saying "yes, that's her" or "the ears are too big".
 
-   ```sh
-   python3 -m pip install pillow numpy scipy
-   python3 tools/make_pet.py my-pet/
+**Steps:**
+
+1. **Download this project:** at the top of this page click the green **Code** button → **Download ZIP**. Don't unzip it.
+2. **Open a new chat** with your AI and attach the ZIP and your pet's photos.
+3. **Copy and paste this message** (change nothing, or add your pet's name):
+
+   ```text
+   I want to turn my pet into a desktop pet using the attached project (Luna Deskmeow, https://github.com/ilaydaboncuk/Luna-deskmeow). I don't know how to code, so please do every technical step yourself and talk to me in simple, friendly language, one step at a time. First read AGENTS.md and prompts/README.md in the ZIP and follow them exactly. My pet's photos are attached. Make the pictures yourself if you can, check each one carefully (number of legs, face, markings), and show me every result before moving on. At the end, run tools/make_pet.py and give me the finished zip to download, with simple instructions for installing it.
    ```
 
-   It cuts the frames apart, removes the background, lines everything up, stops the fur from flickering, scales every pose to match and builds your pet for **both macOS and Windows**, with GIF previews to check.
+4. **Follow along.** The AI will describe your pet back to you, then show you each animation. Just answer in your own words: "looks like her", "she's fatter", "there are five legs". If it says it can't make pictures, it will give you prompts to paste into ChatGPT or Gemini; bring the pictures back into the chat.
+5. **Install.** You'll get one zip. Open it and read `START HERE.txt`:
+   - **Windows:** open the `Windows` folder and double-click `build.bat`.
+   - **Mac:** open the `Mac` folder and double-click `Install on Mac.command`. If macOS blocks it, right-click it → **Open** → **Open**.
 
-Generating and checking the images is the slow part; the processing takes seconds. You can also ask an AI assistant to walk you through it: see [`AGENTS.md`](AGENTS.md).
+That's it. Your pet appears at the bottom of the screen and starts automatically next time.
+
+**If something goes wrong**
+
+| Problem | What to do |
+|---|---|
+| The pet doesn't look like yours | Tell the AI exactly what is different ("her face is rounder", "white chest, not beige"). One detail at a time works best. |
+| Too many or too few legs | Very common with AI pictures. Say "she has five legs, remove the extra one" and ask it to redraw. |
+| The AI says frames are touching / can't find frames | Ask it to redraw that picture with more white space between the frames. |
+| Windows says "Windows protected your PC" | Click **More info** → **Run anyway**. |
+| Mac says the file can't be opened | Right-click the file → **Open** → **Open**, or **System Settings → Privacy & Security → Open Anyway**. |
+| Anything else | Take a screenshot and show it to the AI in the same chat. |
+
+Prefer doing it by hand? Everything is in [`prompts/README.md`](prompts/README.md): the prompts for every animation and the `tools/make_pet.py` command.
 
 ## How Luna was made
 

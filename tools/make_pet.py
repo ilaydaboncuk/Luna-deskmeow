@@ -7,17 +7,24 @@ my-pet/pet.json      name, id and options (see prompts/README.md)
 my-pet/strips/*.png  one image per animation, frames side by side on a white background
 
 Output (my-pet/build/):
-    runtime/     runtime.json, behavior.json and sheets/ for the macOS app
-    windows/     the Windows app with this pet inside (double-click build.bat)
-    previews/    a GIF for every animation, plus overview.png to compare sizes
+    <Name>-desk-pet.zip   everything a person needs, no coding:
+                            Windows/  double-click build.bat
+                            Mac/      double-click "Install on Mac.command"
+                            Previews/ a GIF of every animation
+    runtime/              the raw runtime (runtime.json, behavior.json, sheets/)
+    previews/             GIFs plus overview.png to compare sizes
 
 Only seated.png and walk.png are required; every other strip is optional.
 Strips are expected to face RIGHT (walk, jump, knead, hunt, stretch, loaf).
 """
 
 import json
+import os
+import re
 import shutil
 import sys
+import unicodedata
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -419,7 +426,58 @@ class Pet:
         square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
         square.alpha_composite(icon.crop((x0, y0, x1, y1)), ((side - (x1 - x0)) // 2, side - (y1 - y0)))
         square.resize((64, 64), Image.LANCZOS).save(windows / "pet" / "icon.png")
+        self.package(out, runtime)
         return out
+
+    def slug(self):
+        raw = self.config.get("id") or self.config.get("name", "my-pet")
+        text = unicodedata.normalize("NFKD", raw.replace("ı", "i").replace("İ", "I"))
+        text = re.sub(r"[^a-z0-9]+", "-", text.encode("ascii", "ignore").decode().lower()).strip("-")
+        return (text or "my-pet")[:48]
+
+    def package(self, out, runtime):
+        """One zip with a Windows folder, a Mac folder and previews, ready to hand to anyone."""
+        name = self.config.get("name", "Pet")
+        pet_id = self.slug()
+        safe = re.sub(r"[^A-Za-z0-9 _-]+", "", unicodedata.normalize("NFKD", name)).strip() or "Pet"
+        root = out / "package" / f"{safe} Desk Pet"
+        if root.parent.exists():
+            shutil.rmtree(root.parent)
+        (root / "Previews").mkdir(parents=True)
+        shutil.copytree(out / "windows", root / "Windows")
+        mac = root / "Mac"
+        mac.mkdir()
+        shutil.copytree(REPO / "app" / "Sources", mac / "app" / "Sources")
+        for item in ("build.sh", "Info.plist"):
+            shutil.copy(REPO / "app" / item, mac / "app" / item)
+        (mac / "tools").mkdir()
+        for item in ("validate_runtime.py", "package_m31.py"):
+            shutil.copy(REPO / "tools" / item, mac / "tools" / item)
+        shutil.copytree(runtime, mac / "pet")
+        (mac / "pet" / "name.txt").write_text(name)
+        (mac / "pet" / "id.txt").write_text(pet_id)
+        for item in ("Install on Mac.command", "README.txt"):
+            shutil.copy(REPO / "mac" / item, mac / item)
+        for gif in (out / "previews").glob("*.gif"):
+            shutil.copy(gif, root / "Previews" / gif.name)
+        shutil.copy(out / "previews" / "overview.png", root / "Previews" / "overview.png")
+        (root / "START HERE.txt").write_text(
+            f"{name} - your desk pet\n\n"
+            "Windows: open the Windows folder and double-click build.bat\n"
+            "Mac:     open the Mac folder and double-click \"Install on Mac.command\"\n"
+            "         (if it is blocked: right-click it, choose Open, then Open again)\n\n"
+            "Previews: GIFs of every animation.\n")
+        archive = out / f"{safe.replace(' ', '-')}-desk-pet.zip"
+        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as z:
+            for path in sorted(root.rglob("*")):
+                if path.is_dir():
+                    continue
+                info = zipfile.ZipInfo.from_file(path, path.relative_to(root.parent).as_posix())
+                executable = path.suffix in (".command", ".sh")
+                info.external_attr = ((0o755 if executable else 0o644) | 0o100000) << 16
+                info.compress_type = zipfile.ZIP_DEFLATED
+                z.writestr(info, path.read_bytes())
+        self.archive = archive
 
     @staticmethod
     def preview(name, frames, durations, folder):
@@ -453,12 +511,9 @@ def main():
     out = pet.write()
     print(f"Made {len(pet.clips)} clips: {', '.join(sorted(pet.clips))}")
     print(f"Check {out / 'previews'} (overview.png shows every pose side by side at the same scale).")
-    pet_id = pet.config.get("id", "my-pet")
-    runtime = (out / "runtime").resolve()
-    print("\nmacOS (from the repository folder):")
-    print(f'  DESKLOAF_RUNTIME_DIR="{runtime}" DESKLOAF_CHARACTER_ID={pet_id} \\')
-    print(f'  DESKLOAF_OUTPUT_DIR="{(out / "app").resolve()}" DESKLOAF_PYTHON=python3 bash app/build.sh')
-    print(f"Windows: copy {out / 'windows'} to the PC and double-click build.bat")
+    print(f"\nReady to share: {pet.archive}")
+    print("  Windows: open the Windows folder and double-click build.bat")
+    print('  Mac:     open the Mac folder and double-click "Install on Mac.command"')
 
 
 if __name__ == "__main__":
