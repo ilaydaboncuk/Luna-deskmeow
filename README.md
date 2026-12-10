@@ -1,43 +1,86 @@
 # Luna Deskmeow 🐱
 
-Luna is a grey British Shorthair who now lives on the desktop: she sleeps belly-up, loafs, grooms, kneads, chases your pointer, climbs onto your windows and comes to ask for attention while you work.
-
-Luna, masaüstünde yaşayan gri bir British Shorthair: sırtüstü uyur, ekmek gibi oturur, yalanır, yoğurur, imleci kovalar, pencerelerinin üstüne çıkar ve sen çalışırken ilgi istemeye gelir.
+**Luna** is a grey British Shorthair who lives on your desktop. She's a pixel-art cat drawn from photos of the real Luna: she wanders along the bottom of your screen, climbs onto your windows, sleeps belly-up, loafs, and comes over to ask for attention while you work. Runs on macOS and Windows.
 
 ![Luna walking](docs/luna-walk-preview.gif)
 
-| | |
+| Sleeping | Loafing |
 |---|---|
-| ![Sleep](docs/luna-sleep-preview-v2.gif) | ![Loaf](docs/luna-loaf-preview.gif) |
-| ![Petting](docs/luna-pet-preview.gif) | ![Jump](docs/luna-jump-preview.gif) |
+| ![Sleeping](docs/luna-sleep-preview-v2.gif) | ![Loafing](docs/luna-loaf-preview.gif) |
+| **Being petted** | **Jumping onto a window** |
+| ![Petting](docs/luna-pet-preview.gif) | ![Jumping](docs/luna-jump-preview.gif) |
 
-## What she does / Neler yapar
+## What Luna does on her own
 
-| You do | Luna does |
+Luna spends her day like a real cat. Even if you never touch her, she:
+
+- **Starts asleep.** When the app launches she's sleeping on her back with all four paws in the air, her belly gently rising and falling. When she wakes up she often has a good stretch.
+- **Wanders around.** She strolls back and forth just above the Dock or taskbar, then sits down and blinks.
+- **Loafs.** She tucks her paws under her body like a loaf of bread and dozes, eyes slowly half-closing.
+- **Stretches and yawns.** Front paws forward, tail up, a long stretch; a big wide-open yawn followed by a little lick of the lips.
+- **Takes care of herself.** Now and then she licks her paw and washes her face, or kneads ("makes biscuits") when she's happy.
+- **Climbs onto windows.** She walks under the front window, crouches and jumps onto its top edge, then walks, sits or even sleeps up there. When she's bored she hops back down.
+- **Rides along.** Move the window she's sitting on and she moves with it. Close it, or cover her spot with another window, and she comes down.
+
+## Playing with her
+
+| You... | Luna... |
 |---|---|
-| Click her | Wakes up, or reacts to being petted |
-| Drag her | Dangles, then lands on the nearest window edge or the floor |
-| Stroke her with the pointer | Rubs her cheek against it; sometimes shows her belly |
-| Rest the pointer on her | Slow-blinks at you ("I love you" in cat) |
-| Leave the pointer near her | Crouches, wiggles and pounces on it |
-| Type for a while | Climbs onto your window, comes to your pointer and asks for attention |
-| Nothing | Walks, loafs, sleeps belly-up, stretches, yawns, grooms, kneads, explores windows |
+| Click her | Wakes up if she's asleep; if she's sitting, she looks surprised, then pushes her head into your hand and squints happily |
+| Drag her | Dangles with her legs and tail swinging, then lands on the window edge below where you let go, or on the floor |
+| Stroke her with the pointer | Rubs her cheek against it (a cat kiss) |
+| Stroke her several times in a row | Sometimes rolls over and shows her belly |
+| Rest the pointer on her | Slow-blinks at you, which is cat for "I love you" |
+| Leave the pointer near her on the ground | Crouches, wiggles her bottom and pounces on it |
+| Type for a while | Just like the real Luna climbing onto an arm: she jumps onto the window you're working in, comes to your pointer and rubs her cheek for attention |
 
-## macOS
+From the menu (the **DeskLoaf** item in the macOS menu bar, or the Luna icon in the Windows taskbar tray) you can change her size, pause or hide her, and trigger any of her moves from **Tricks**.
 
-Requires macOS 13+, Xcode Command Line Tools and Python 3.
+## Installation
+
+### macOS
+
+Requires macOS 13 or later, Xcode Command Line Tools and Python 3. In Terminal:
 
 ```sh
+git clone https://github.com/ilaydaboncuk/Luna-deskmeow.git
+cd Luna-deskmeow
 ./build-luna.sh
 open build/DeskLoaf-luna.app
 ```
 
-To keep it: `ditto build/DeskLoaf-luna.app /Applications/DeskLoaf-luna.app`, then add it under System Settings → General → Login Items.
+To keep her, copy the app to Applications and add it to your login items so she starts with your Mac:
 
-## Windows
+```sh
+ditto build/DeskLoaf-luna.app /Applications/DeskLoaf-luna.app
+osascript -e 'tell application "System Events" to make login item at end with properties {path:"/Applications/DeskLoaf-luna.app", hidden:false}'
+```
 
-Open the `windows` folder (it already contains Luna in `windows/luna`) and double-click `build.bat`. It uses the C# compiler that ships with Windows (.NET Framework 4); nothing else to install. See `windows/BENIOKU.txt`.
+The app is signed locally, not notarized. If macOS says it can't verify the developer, go to **System Settings → Privacy & Security → Open Anyway**.
+
+### Windows
+
+Copy the `windows` folder to your PC and double-click **build.bat**. It uses the C# compiler that comes with Windows (.NET Framework 4), so there's nothing else to install. After a few seconds `Luna.exe` is created and Luna appears above the taskbar. Use **Start with Windows** in her tray menu to launch her automatically. More details (in Turkish): [windows/BENIOKU.txt](windows/BENIOKU.txt).
+
+> The Windows version is new. If something doesn't work, please open an issue.
+
+## How Luna was made
+
+- An identity brief was written from photos of the real Luna: silver-grey tabby with warm beige tones, full cheeks, yellow-green eyes, the "M" on her forehead, a ringed tail and her **primordial pouch**.
+- A pixel-art character sheet was drawn from that brief, then every animation was generated and approved one by one.
+- Frames were aligned, and for animations like blinking, petting and yawning the body comes from a single frame so the fur doesn't flicker.
+- The photos themselves are **not** in this repository, only the artwork made from them.
+
+## What's in here
+
+| Folder | Contents |
+|---|---|
+| `characters/luna` | All of Luna's animations (`sheets/`), frame data (`runtime.json`) and behavior settings (`behavior.json`) |
+| `app` | The macOS app (Swift) |
+| `windows` | The Windows app (C#/WPF), its build script and a copy of Luna |
+| `tools` | Tools that validate the animation package |
+| `docs` | The previews in this README |
 
 ## Credits
 
-Built on [DeskLoaf](https://github.com/freakme83/deskloaf) (MIT). The macOS app code here is a modified DeskLoaf with petting, carrying, window perching and extra cat behaviors; the Windows app is a new WPF port. DeskLoaf's demo cat Yoko is not included (its artwork has its own license); Luna's artwork was made for this project from photos of the real Luna.
+Built on [DeskLoaf](https://github.com/freakme83/deskloaf) (MIT). The macOS code here is a modified DeskLoaf with petting, carrying, window perching and extra cat behaviors; the Windows app is a new WPF port. DeskLoaf's demo cat Yoko isn't included, because her artwork has its own license.
