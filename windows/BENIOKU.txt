@@ -1,0 +1,19 @@
+LUNA - Windows masaustu kedisi
+==============================
+
+Kurulum (tek seferlik):
+1. Bu klasoru zip'ten cikartin (ornegin Belgeler\Luna icine).
+2. build.bat dosyasina cift tiklayin.
+   - Windows "bilinmeyen yayinci" uyarisi verirse "Ek bilgi" > "Yine de calistir" secin.
+   - Birkac saniye icinde Luna.exe olusur ve Luna ekranin altinda belirir.
+3. Sonraki seferlerde dogrudan Luna.exe'ye cift tiklayabilirsiniz.
+
+Kullanim:
+- Luna'ya tiklayin: uyuyorsa uyanir, oturuyorsa sevilir.
+- Tutup surukleyin: bir pencerenin ust kenarina birakirsaniz orada oturur.
+- Imleci uzerinde gezdirin: yanagini surter. Sabit tutun: yavasca goz kirpar.
+- Imleci yanina, yere yakin birakin: kovalar ve uzerine atlar.
+- Gorev cubugunun sag tarafindaki Luna simgesi: boyut, numaralar,
+  "Start with Windows" (Windows acilinca baslat) ve Quit (kapat).
+
+Bir sorun olursa ekran goruntusu gonderin.

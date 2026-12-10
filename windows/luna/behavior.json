@@ -1,0 +1,51 @@
+{
+  "seatedSeconds": [
+    20,
+    90
+  ],
+  "sleepSeconds": [
+    60,
+    300
+  ],
+  "loafSeconds": [
+    60,
+    240
+  ],
+  "stretchAfterWakeChance": 0.6,
+  "yawnCooldownSeconds": 240,
+  "walkCycles": [
+    3,
+    12
+  ],
+  "walkSourcePixelsPerSecond": 180,
+  "walkWeight": 50,
+  "sleepWeight": 40,
+  "seatedNextWalkWeight": 30,
+  "seatedNextLoafWeight": 30,
+  "seatedNextSleepWeight": 20,
+  "loafNextSeatedWeight": 60,
+  "loafNextSleepWeight": 40,
+  "sleepNextSeatedWeight": 60,
+  "sleepNextLoafWeight": 40,
+  "sleepLoafRepeatWindow": 3,
+  "activityLevelMultipliers": {
+    "seated": {
+      "calm": 1.35,
+      "normal": 1.0,
+      "active": 0.7
+    },
+    "loaf": {
+      "calm": 1.25,
+      "normal": 1.0,
+      "active": 0.75
+    },
+    "sleep": {
+      "calm": 1.2,
+      "normal": 1.0,
+      "active": 0.8
+    }
+  },
+  "yawnWeight": 10,
+  "startAsleep": true,
+  "exploreWindows": true
+}

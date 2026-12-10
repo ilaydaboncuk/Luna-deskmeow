@@ -1,0 +1,5 @@
+.venv/
+build/
+app/.build/
+windows/Luna.exe
+.DS_Store
