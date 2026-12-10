@@ -2,6 +2,8 @@
 
 **Luna** is a grey British Shorthair who lives on your desktop. She's a pixel-art cat drawn from photos of the real Luna: she wanders along the bottom of your screen, climbs onto your windows, sleeps belly-up, loafs, and comes over to ask for attention while you work. Runs on macOS and Windows.
 
+> Inspired by and built on **[DeskLoaf](https://github.com/freakme83/deskloaf)** by [@freakme83](https://github.com/freakme83), a native macOS desktop pet and toolkit for making your own. Thank you for the idea and the foundation! 💛
+
 ![Luna walking](docs/luna-walk-preview.gif)
 
 | Sleeping | Loafing |
@@ -103,4 +105,6 @@ Generating and checking the images is the slow part; the processing takes second
 
 - **Luna** is a real cat. This project was made for her by **İlayda Boncuk** ([@ilaydaboncuk](https://github.com/ilaydaboncuk)), who also directed every pose, checked every frame against the real Luna, and caught the details that make her *her* (like her primordial pouch).
 - Developed together with **Claude** (Anthropic): the interaction code for macOS, the Windows port, the sprite processing in `tools/make_pet.py` and the prompt guide were written in that collaboration. Luna's artwork was generated with AI image tools from İlayda's photos and descriptions.
-- Built on [**DeskLoaf**](https://github.com/freakme83/deskloaf) (MIT). The macOS code here is a modified DeskLoaf with petting, carrying, window perching and extra cat behaviors. DeskLoaf's demo cat Yoko isn't included, because her artwork has its own license.
+- **Inspired by and built on [DeskLoaf](https://github.com/freakme83/deskloaf)** by [@freakme83](https://github.com/freakme83) (MIT). DeskLoaf gave this project its idea, its macOS app, its sprite runtime and its character-making workflow. The macOS code here is a modified DeskLoaf with petting, carrying, window perching and extra cat behaviors. If you like Luna, please go and star the original project.
+- The Windows version follows the approach of the community Windows adaptation described in DeskLoaf (by **Onur Öztürk** and his cat **Alex**): a WPF app built with the C# compiler that ships with Windows.
+- DeskLoaf's demo cat Yoko isn't included here, because her artwork has its own license.
