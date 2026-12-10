@@ -382,7 +382,7 @@ namespace LunaDeskmeow
 
     class Settings
     {
-        static string Folder { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "LunaDeskmeow"); } }
+        static string Folder { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "DeskPet", App.SafeName); } }
         static string FilePath { get { return Path.Combine(Folder, "settings.txt"); } }
         public int Height = 96;
         public bool Paused;
@@ -1107,19 +1107,33 @@ namespace LunaDeskmeow
             }
         }
         const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
+        public static string PetName = "Luna";
+
+        /// The pet's name with only letters and digits, for settings and the startup entry.
+        public static string SafeName
+        {
+            get
+            {
+                var sb = new StringBuilder();
+                foreach (char c in PetName) if (char.IsLetterOrDigit(c)) sb.Append(c);
+                return sb.Length > 0 ? sb.ToString() : "Pet";
+            }
+        }
+
+        static string StartupValue { get { return "DeskPet " + SafeName; } }
 
         public static bool StartsWithWindows()
         {
             using (var key = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(RunKey))
-                return key != null && key.GetValue("LunaDeskmeow") != null;
+                return key != null && key.GetValue(StartupValue) != null;
         }
 
         public static void SetStartWithWindows(bool on)
         {
             using (var key = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(RunKey))
             {
-                if (on) key.SetValue("LunaDeskmeow", "\"" + System.Reflection.Assembly.GetExecutingAssembly().Location + "\"");
-                else key.DeleteValue("LunaDeskmeow", false);
+                if (on) key.SetValue(StartupValue, "\"" + System.Reflection.Assembly.GetExecutingAssembly().Location + "\"");
+                else key.DeleteValue(StartupValue, false);
             }
         }
 
@@ -1133,6 +1147,7 @@ namespace LunaDeskmeow
                 string dir = DataFolder;
                 var lib = Library.Load(dir);
                 var beh = Behavior.Load(dir);
+                PetName = beh.Name;
                 var pet = new PetWindow(lib, beh, Settings.Load());
                 pet.Show();
                 app.Run();

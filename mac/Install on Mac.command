@@ -45,6 +45,7 @@ else
     TARGET="$PWD/build/$APP"
 fi
 open "$TARGET"
+osascript -e "tell application \"System Events\" to delete (every login item whose name is \"DeskLoaf-$ID\")" >/dev/null 2>&1
 osascript -e "tell application \"System Events\" to make login item at end with properties {path:\"$TARGET\", hidden:false}" >/dev/null 2>&1
 
 echo

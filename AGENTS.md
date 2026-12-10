@@ -28,7 +28,8 @@ If you can make pictures but your code tool cannot open them, ask the user once 
 
 - **Legs:** exactly four, each attached at a shoulder or hip. AI models very often draw three or five. If wrong, ask the image model specifically: "remove the extra leg in the middle of the belly".
 - **Identity:** same face, eye colour, markings (on the correct side), body shape and colours as the reference sheet.
-- **Layout:** the right number of frames in one row, white background, **white space between frames** (the tool cuts there), no text, shadows, floor or props.
+- **Layout:** the right number of frames in one row, plain background, **empty space between frames** (the tool cuts there), no text, shadows, floor or props.
+- **White or very light pets:** ask for a plain solid bright green background (#00C000) instead of white in every prompt, so the fur isn't removed with the background.
 - **Direction:** side views face right.
 - **Consistency:** in sitting animations (blink, petting, yawn, cheek rub, grooming) the body should stay in the same place; only the head moves.
 - **Sleeping pose:** must be a side view on a ground line, not seen from above.

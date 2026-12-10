@@ -51,6 +51,10 @@ Save each result as a PNG in `my-pet/strips/` with the file name shown.
 
 Already included in the prompts, but worth knowing: plain **pure white** background, frames in **one row** with **white space between them** (the tool cuts them apart there), no text or shadows, same size and ground line in every frame, side views facing **right**.
 
+**White or very light pet?** A white background would blend into the fur. Add this sentence to every prompt: *"Use a plain solid bright green background (#00C000) instead of white."* The tool detects the background colour by itself.
+
+Pictures can be PNG, JPG or WEBP; the file name just has to match (`walk.png`, `Walk.jpg` and `walk.webp` all work).
+
 ---
 
 ### 0. Reference sheet (not used by the tool, but every later prompt refers to it)

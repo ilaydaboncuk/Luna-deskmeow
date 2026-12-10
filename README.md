@@ -40,7 +40,18 @@ From the menu (the **DeskLoaf** item in the macOS menu bar, or the Luna icon in 
 
 ## Installation
 
-### macOS
+### The easy way (no coding)
+
+1. Go to [**Releases**](https://github.com/ilaydaboncuk/Luna-deskmeow/releases/latest) and download **Luna-desk-pet.zip**.
+2. Open it and read `START HERE.txt`:
+   - **Windows:** open the `Windows` folder and double-click `build.bat`.
+   - **Mac:** open the `Mac` folder and double-click `Install on Mac.command`. If macOS blocks it, right-click it → **Open** → **Open**. The first time, macOS may ask to install its free developer tools; click Install and double-click the file again when it's done.
+
+Luna appears at the bottom of your screen and starts automatically from then on.
+
+### From the source code
+
+#### macOS
 
 Requires macOS 13 or later, Xcode Command Line Tools and Python 3. In Terminal:
 
@@ -60,7 +71,7 @@ osascript -e 'tell application "System Events" to make login item at end with pr
 
 The app is signed locally, not notarized. If macOS says it can't verify the developer, go to **System Settings → Privacy & Security → Open Anyway**.
 
-### Windows
+#### Windows
 
 Copy the `windows` folder to your PC and double-click **build.bat**. It uses the C# compiler that comes with Windows (.NET Framework 4), so there's nothing else to install. After a few seconds `Luna.exe` is created and Luna appears above the taskbar. Use **Start with Windows** in her tray menu to launch her automatically. More details: [windows/README.txt](windows/README.txt) (Turkish: [BENIOKU.txt](windows/BENIOKU.txt)).
 

@@ -101,14 +101,22 @@ def put(img, left, top):
 
 
 def remove_background(path):
-    """White background -> transparent, keeping white whiskers and fur that touch the cat."""
+    """Plain background -> transparent. The background colour is read from the image border, so a
+    white pet can be drawn on green (or any flat colour) and keep its white fur."""
     a = np.asarray(Image.open(path).convert("RGB")).astype(int)
-    light = a.min(axis=2) >= 238
-    labels, _ = ndimage.label(light)
+    border = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
+    bg = np.median(border, axis=0)
+    distance = np.abs(a - bg).max(axis=2)
+    near = distance <= 17
+    labels, _ = ndimage.label(near)
     edge = set(np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))) - {0}
     keep = ~np.isin(labels, list(edge))
-    # Pure-white holes (between legs, under the tail) are background too.
-    holes, count = ndimage.label((a.min(axis=2) >= 244) & keep)
+    # Trim the thin halo the background colour leaves on the outline (common in JPG files).
+    for _ in range(2):
+        edge_px = keep & ndimage.binary_dilation(~keep) & (distance <= 70)
+        keep &= ~edge_px
+    # Enclosed patches of the background colour (between legs, under the tail) are background too.
+    holes, count = ndimage.label((distance <= 11) & keep)
     if count:
         sizes = ndimage.sum(np.ones_like(holes), holes, range(1, count + 1))
         for index, size in enumerate(sizes, 1):
@@ -122,14 +130,14 @@ def split(path, count):
     a, keep = remove_background(path)
     labels, n = ndimage.label(keep)
     if n == 0:
-        raise SystemExit(f"{path.name}: no drawing found on a white background")
+        raise SystemExit(f"{path.name}: no drawing found on a plain background")
     sizes = ndimage.sum(keep, labels, range(1, n + 1))
     order = list(np.argsort(sizes)[::-1] + 1)
     chosen = order[:count]
     if len(chosen) < count or sizes[chosen[-1] - 1] < 0.25 * sizes[chosen[0] - 1]:
         raise SystemExit(
             f"{path.name}: expected {count} separate frames but found {sum(sizes > 0.25 * sizes.max())}. "
-            "Regenerate it with more white space between the frames, or check the frame count.")
+            "Regenerate it with more empty space between the frames, or check the frame count.")
     out = []
     for label in sorted(chosen, key=lambda k: ndimage.center_of_mass(labels == k)[1]):
         mask = labels == label
@@ -164,11 +172,20 @@ class Pet:
         self.clips = {}       # name -> list of working-canvas frames
         self.notes = []
 
+    def find(self, name):
+        """strips/walk.png, Walk.JPG, walk.webp ... any common image format, any letter case."""
+        if not self.strips.is_dir():
+            return None
+        for path in sorted(self.strips.iterdir()):
+            if path.stem.lower().strip() == name and path.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+                return path
+        return None
+
     def has(self, name):
-        return (self.strips / f"{name}.png").exists()
+        return self.find(name) is not None
 
     def load(self, name):
-        return split(self.strips / f"{name}.png", STRIPS[name])
+        return split(self.find(name), STRIPS[name])
 
     # ---- seated family: same pose, only the head changes ----------------------------
 
@@ -205,7 +222,7 @@ class Pet:
     def from_seated(self, name):
         parts = self.load(name)
         s = REF / parts[0][0].height
-        cell = Image.open(self.strips / f"{name}.png").width / len(parts)
+        cell = Image.open(self.find(name)).width / len(parts)
         c0 = parts[0][1] + parts[0][0].width / 2
         seat_box = bbox(self.seated)
         seat_cx = (seat_box[0] + seat_box[2]) / 2
@@ -266,7 +283,9 @@ class Pet:
 
     def build(self):
         if not self.has("seated") or not self.has("walk"):
-            raise SystemExit("strips/seated.png and strips/walk.png are required.")
+            found = sorted(p.name for p in self.strips.iterdir()) if self.strips.is_dir() else []
+            raise SystemExit("Two pictures are required: strips/seated.png and strips/walk.png "
+                             f"(found: {', '.join(found) or 'nothing'}).")
         c = self.clips
 
         seated = self.seated_like("seated", lock_bottom=0.55)
@@ -358,6 +377,35 @@ class Pet:
 
     # ---- write the runtime -----------------------------------------------------
 
+    def package_existing(self, runtime, out):
+        """Package a finished runtime folder (e.g. characters/luna) without reprocessing pictures."""
+        runtime = Path(runtime)
+        out.mkdir(parents=True, exist_ok=True)
+        previews = out / "previews"
+        previews.mkdir(exist_ok=True)
+        meta = json.loads((runtime / "runtime.json").read_text())
+        for name, clip in meta["animations"].items():
+            sheet = Image.open(runtime / clip["path"]).convert("RGBA")
+            frames = [sheet.crop(tuple(f["rect"])) for f in clip["frames"]]
+            self.preview(name, frames, [f["duration_ms"] for f in clip["frames"]], previews)
+        seat = meta["animations"]["seated-idle"]
+        first = Image.open(runtime / seat["path"]).convert("RGBA").crop(tuple(seat["frames"][0]["rect"]))
+        first.save(previews / "overview.png")
+        windows = out / "windows"
+        if windows.exists():
+            shutil.rmtree(windows)
+        windows.mkdir()
+        for name in ("Luna.cs", "build.bat", "BENIOKU.txt", "README.txt"):
+            if (REPO / "windows" / name).exists():
+                shutil.copy(REPO / "windows" / name, windows / name)
+        shutil.copytree(runtime, windows / "pet")
+        x0, y0, x1, y1 = bbox(first)
+        side = max(x1 - x0, y1 - y0)
+        square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+        square.alpha_composite(first.crop((x0, y0, x1, y1)), ((side - (x1 - x0)) // 2, side - (y1 - y0)))
+        square.resize((64, 64), Image.LANCZOS).save(windows / "pet" / "icon.png")
+        self.package(out, runtime)
+
     def write(self):
         out = self.folder / "build"
         runtime = out / "runtime"
@@ -445,6 +493,11 @@ class Pet:
             shutil.rmtree(root.parent)
         (root / "Previews").mkdir(parents=True)
         shutil.copytree(out / "windows", root / "Windows")
+        exe = re.sub(r"[^A-Za-z0-9]+", "", safe) or "DeskPet"
+        bat = root / "Windows" / "build.bat"
+        bat.write_text(bat.read_text().replace("Luna.exe", f"{exe}.exe"))
+        if name.lower() != "luna" and (root / "Windows" / "BENIOKU.txt").exists():
+            (root / "Windows" / "BENIOKU.txt").unlink()
         mac = root / "Mac"
         mac.mkdir()
         shutil.copytree(REPO / "app" / "Sources", mac / "app" / "Sources")
@@ -504,6 +557,13 @@ class Pet:
 
 
 def main():
+    if len(sys.argv) == 5 and sys.argv[1] == "--package":
+        # python3 tools/make_pet.py --package characters/luna Luna dist/
+        pet = Pet(Path(sys.argv[4]))
+        pet.config = {"name": sys.argv[3]}
+        pet.package_existing(sys.argv[2], Path(sys.argv[4]))
+        print(f"Ready to share: {pet.archive}")
+        return
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     pet = Pet(sys.argv[1])
