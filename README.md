@@ -101,4 +101,6 @@ Generating and checking the images is the slow part; the processing takes second
 
 ## Credits
 
-Built on [DeskLoaf](https://github.com/freakme83/deskloaf) (MIT). The macOS code here is a modified DeskLoaf with petting, carrying, window perching and extra cat behaviors; the Windows app is a new WPF port. DeskLoaf's demo cat Yoko isn't included, because her artwork has its own license.
+- **Luna** is a real cat. This project was made for her by **İlayda Boncuk** ([@ilaydaboncuk](https://github.com/ilaydaboncuk)), who also directed every pose, checked every frame against the real Luna, and caught the details that make her *her* (like her primordial pouch).
+- Developed together with **Claude** (Anthropic): the interaction code for macOS, the Windows port, the sprite processing in `tools/make_pet.py` and the prompt guide were written in that collaboration. Luna's artwork was generated with AI image tools from İlayda's photos and descriptions.
+- Built on [**DeskLoaf**](https://github.com/freakme83/deskloaf) (MIT). The macOS code here is a modified DeskLoaf with petting, carrying, window perching and extra cat behaviors. DeskLoaf's demo cat Yoko isn't included, because her artwork has its own license.
