@@ -14,7 +14,7 @@ YOUR DESK PET - Mac
    bottom of the screen. If the app itself is blocked, go to
    System Settings > Privacy & Security > "Open Anyway".
 
-Your pet lives in the "DeskLoaf" menu at the top of the screen: size, tricks,
-pause, hide and quit.
+Your pet has its own menu (its name) at the top of the screen: size, tricks,
+pause, hide and quit. You can install several pets; they all run at once.
 
 Requires macOS 13 or newer and an internet connection the first time.

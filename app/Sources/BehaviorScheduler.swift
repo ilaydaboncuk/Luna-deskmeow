@@ -35,6 +35,8 @@ struct BehaviorProfile: Decodable {
     let sleepLoafRepeatWindow: Int?
     let activityLevelMultipliers: [String: LevelMultipliers]?
     let yawnWeight: Double
+    /// Optional: the pet's name, shown in the menu bar.
+    var name: String? = nil
     /// Optional: begin each launch asleep (needs the sleep set).
     var startAsleep: Bool? = nil
     /// Optional: let the pet jump onto and off the front window by itself.

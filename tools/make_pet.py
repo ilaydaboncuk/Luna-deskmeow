@@ -48,8 +48,13 @@ STRIPS = {
 }
 
 # Heights relative to the seated pose, for strips that have no seated frame to measure.
-DEFAULT_SCALE = {"walk": 1.0, "jump": 1.0, "knead": 0.95, "hunt": 0.68, "belly-up": 0.71,
-                 "held": 1.37, "sleep-pose": 0.54}
+# A sitting dog is taller than a standing one, so dogs get their own starting values.
+DEFAULT_SCALE = {
+    "cat": {"walk": 1.0, "jump": 1.0, "knead": 0.95, "hunt": 0.68, "belly-up": 0.71,
+            "held": 1.37, "sleep-pose": 0.54},
+    "dog": {"walk": 0.9, "jump": 0.9, "knead": 0.9, "hunt": 0.72, "belly-up": 0.62,
+            "held": 1.3, "sleep-pose": 0.5},
+}
 
 DURATIONS = {
     "seated-idle": [2000, 100, 120, 180], "walk": [100] * 6,
@@ -168,7 +173,8 @@ class Pet:
         self.folder = Path(folder)
         self.strips = self.folder / "strips"
         self.config = json.loads((self.folder / "pet.json").read_text()) if (self.folder / "pet.json").exists() else {}
-        self.scale = dict(DEFAULT_SCALE, **self.config.get("scale", {}))
+        self.species = "dog" if str(self.config.get("species", "cat")).lower() == "dog" else "cat"
+        self.scale = dict(DEFAULT_SCALE[self.species], **self.config.get("scale", {}))
         self.clips = {}       # name -> list of working-canvas frames
         self.notes = []
 
@@ -357,7 +363,9 @@ class Pet:
             k[:, x0 + int((x1 - x0) * 0.55):] = True
             return k
 
-        for name, fn in (("knead", front_paws_move), ("hunt", hind_end_moves)):
+        # Cats knead with their front paws; for dogs the same slot is a tail wag (the rear moves).
+        knead_fn = hind_end_moves if self.species == "dog" else front_paws_move
+        for name, fn in (("knead", knead_fn), ("hunt", hind_end_moves)):
             if self.has(name):
                 frames = self.side(name, 0, lock_fn=fn)
                 c[f"{name}-right"] = frames

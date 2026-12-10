@@ -50,9 +50,9 @@ osascript -e "tell application \"System Events\" to make login item at end with 
 
 echo
 echo "✅  $NAME is on your desktop! Look at the bottom of your screen."
-echo "    She starts automatically when you log in."
-echo "    Menu: click \"DeskLoaf\" in the menu bar at the top of the screen."
-echo "    To remove her: quit from that menu, delete $APP from Applications,"
+echo "    It starts automatically when you log in."
+echo "    Menu: click \"$NAME\" in the menu bar at the top of the screen."
+echo "    To remove it: quit from that menu, delete $APP from Applications,"
 echo "    and remove it in System Settings → General → Login Items."
 echo
 read -r -p "Press Enter to close this window."

@@ -79,7 +79,7 @@ Copy the `windows` folder to your PC and double-click **build.bat**. It uses the
 
 ## Make your own pet (no coding needed)
 
-Turn your own cat, dog or bunny into a desk pet like Luna, just by chatting with an AI. You don't need to know anything about code.
+Turn your own **cat or dog** into a desk pet like Luna, just by chatting with an AI. You don't need to know anything about code. Have a cat *and* a dog? Make both; they'll share your desktop.
 
 **You need:**
 - 3–6 clear photos of your pet alone (whole body, face, from the side if you can),

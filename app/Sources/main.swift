@@ -27,6 +27,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, PetOve
 
     // Interaction: surfaces, jumps, falls and carrying.
     private let explore: Bool
+    private let petName: String
     private var surface = Surface.floor
     private var perchedWindow: DesktopWindow?
     private var coveredSince: TimeInterval?
@@ -56,11 +57,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, PetOve
     private var attentionAfterLanding = false
     private var attentionWalkTarget: CGFloat?
 
-    init(library: SpriteLibrary, session: PetSession, preferences: PetPreferences, explore: Bool = false) {
+    init(library: SpriteLibrary, session: PetSession, preferences: PetPreferences, explore: Bool = false,
+         name: String = "DeskLoaf") {
         self.library = library
         self.session = session
         self.preferences = preferences
         self.explore = explore
+        self.petName = name
         session.hidden = preferences.hidden
     }
 
@@ -198,7 +201,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, PetOve
 
     private func installMenu() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.title = "DeskLoaf"
+        item.button?.title = petName
         let menu = NSMenu()
         menu.delegate = self
 
@@ -257,7 +260,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, PetOve
         }
 
         menu.addItem(.separator())
-        menu.addItem(makeItem("Quit DeskLoaf", #selector(quit), key: "q"))
+        menu.addItem(makeItem("Quit \(petName)", #selector(quit), key: "q"))
         item.menu = menu
         statusItem = item
     }
@@ -864,7 +867,8 @@ do {
     let session = PetSession(player: player, scheduler: BehaviorScheduler(profile: profile, capabilities: player.capabilities),
                              autonomous: preferences.autonomous, level: preferences.level)
     let delegate = AppDelegate(library: library, session: session, preferences: preferences,
-                               explore: profile.exploreWindows ?? false)
+                               explore: profile.exploreWindows ?? false,
+                               name: profile.name.flatMap { $0.isEmpty ? nil : $0 } ?? "DeskLoaf")
     app.delegate = delegate
     withExtendedLifetime(delegate) { app.run() }
 } catch {

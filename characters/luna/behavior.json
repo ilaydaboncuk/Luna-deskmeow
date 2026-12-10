@@ -47,5 +47,6 @@
   },
   "yawnWeight": 10,
   "startAsleep": true,
-  "exploreWindows": true
+  "exploreWindows": true,
+  "name": "Luna"
 }
